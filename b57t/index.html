@@ -34,8 +34,10 @@
             background: white;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
             margin: 0 auto 20px auto;
-            display: flex;
-            flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: repeat(3, 70mm);
+            grid-auto-rows: 37mm;
+            align-content: start;
             box-sizing: border-box;
         }
 
@@ -104,7 +106,8 @@
             .preview-page {
                 margin: 0;
                 box-shadow: none;
-                height: 297mm; 
+                min-height: 0;
+                height: 296mm;
                 overflow: hidden; 
                 page-break-after: always;
                 break-after: page; 
@@ -221,17 +224,17 @@
                     <div class="flex flex-col gap-3 ml-1">
                         <label class="flex items-center text-sm font-medium text-gray-700 cursor-pointer">
                             <input type="radio" name="recipientOption" value="excel" class="mr-2 text-yellow-600 bg-white border-gray-300 focus:ring-yellow-500 w-4 h-4" checked>
-                            1. 依清單聯絡人 + 自訂稱謂：
+1. 依清單聯絡人 + 自訂稱謂：
                             <input type="text" id="excelTitle" value="鈞啟" class="ml-2 border border-gray-300 p-1 rounded shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-500 w-32">
                         </label>
                         <label class="flex items-center text-sm font-medium text-gray-700 cursor-pointer">
                             <input type="radio" name="recipientOption" value="custom" class="mr-2 text-yellow-600 bg-white border-gray-300 focus:ring-yellow-500 w-4 h-4">
-                            2. 統一自訂收件人 (忽略清單)：
+2. 統一自訂收件人 (忽略清單)：
                             <input type="text" id="customAllText" value="董事長 鈞啟" class="ml-2 border border-gray-300 p-1 rounded shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-500 w-32 disabled:bg-gray-200 disabled:text-gray-400" disabled>
                         </label>
                         <label class="flex items-center text-sm font-medium text-gray-700 cursor-pointer">
                             <input type="radio" name="recipientOption" value="company" class="mr-2 text-yellow-600 bg-white border-gray-300 focus:ring-yellow-500 w-4 h-4">
-                            3. 隱藏收件人 (於公司名稱後加)：
+3. 隱藏收件人 (於公司名稱後加)：
                             <input type="text" id="companyOnlyTitle" value="收" class="ml-2 border border-gray-300 p-1 rounded shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-500 w-24 disabled:bg-gray-200 disabled:text-gray-400" disabled>
                         </label>
                     </div>

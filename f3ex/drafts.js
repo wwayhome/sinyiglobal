@@ -20,7 +20,7 @@
   }
   const snapshot = () => ({
     type: 'sinyi-fax-draft',
-    version: 4,
+    version: 5,
     showOptOut: byId('showOptOut').checked,
     fields: {
       ...Object.fromEntries(fields.map(id => [id, byId(id).value])),
@@ -29,6 +29,7 @@
     },
     hideIcon: byId('hideIcon').checked,
     hidePrice: byId('hidePrice').checked,
+    qrImage: getQrImage(),
     editors: Object.fromEntries(editors.map(id => [id, editorMarkup(byId(id))]))
   });
   let lastSaved = JSON.stringify(snapshot());
@@ -40,7 +41,7 @@
     const link = document.createElement('a');
     link.href = url;
     link.download = (draft.fields.titleIn || '物件').replace(/[\\/:*?"<>|]/g, '_') + '_傳真編輯檔.json';
-    document.body.append(link);
+    document.body.appendChild(link);
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
@@ -74,12 +75,15 @@
 
   function parseDraft(text) {
     const draft = JSON.parse(text);
-    if (draft?.type !== 'sinyi-fax-draft' || ![1, 2, 3, 4].includes(draft.version) ||
+    if (draft?.type !== 'sinyi-fax-draft' || ![1, 2, 3, 4, 5].includes(draft.version) ||
         typeof draft.hideIcon !== 'boolean' ||
-        (draft.version === 4 && typeof draft.showOptOut !== 'boolean') ||
+        (draft.version >= 4 && typeof draft.showOptOut !== 'boolean') ||
         (draft.version >= 3 && typeof draft.hidePrice !== 'boolean') ||
+        (draft.version >= 5 && (typeof draft.qrImage !== 'string' ||
+          (draft.qrImage !== '' && !/^data:image\/(?:png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(draft.qrImage)))) ||
         !fields.every(id => typeof draft.fields?.[id] === 'string') ||
         !editors.every(id => typeof draft.editors?.[id] === 'string')) throw Error();
+    if (draft.version < 5) draft.qrImage = '';
     if (draft.version < 4) draft.showOptOut = true;
     if (draft.version < 3) draft.hidePrice = false;
     const values = draft.fields;
@@ -105,6 +109,7 @@
       byId('showOptOut').checked = draft.showOptOut;
       byId('hideIcon').checked = draft.hideIcon;
       byId('hidePrice').checked = draft.hidePrice;
+      setQrImage(draft.qrImage, draft.qrImage ? '已從編輯檔還原 QR Code。' : '');
       editors.forEach((id, index) => {
         const field = byId(id);
         field.style.removeProperty('text-align');

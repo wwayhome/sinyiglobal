@@ -103,9 +103,38 @@
 .qrStatus:empty { display: none; }
 .qrStatus.error { color: #b00020; font-weight: 700; }
 
-.personLine .qrBox {
-  width: 9cqw;
-  height: 9cqw;
+.contact:has(.qrBox:not([hidden])) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 2cqw;
+  row-gap: .7cqw;
+  align-items: center;
+  align-content: center;
+  padding-block: .4cqw;
+}
+.contact:has(.qrBox:not([hidden])) .personLine {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+.contact:has(.optOut:not([hidden])):has(.qrBox:not([hidden])) {
+  padding-block: .6cqw;
+}
+.contact:has(.optOut:not([hidden])):has(.qrBox:not([hidden])) .personLine {
+  align-self: end;
+}
+.contact:has(.qrBox:not([hidden])) .optOut {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+  align-self: start;
+}
+.contact .qrBox {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  width: 11.2cqw;
+  height: 11.2cqw;
   aspect-ratio: 1 / 1;
   flex: none;
   display: flex;
@@ -114,8 +143,13 @@
   background: #fff;
   overflow: hidden;
 }
-.personLine .qrBox[hidden] { display: none; }
-.personLine .qrBox img {
+.contact:has(.optOut:not([hidden])) .qrBox {
+  grid-row: 1 / span 2;
+  width: 14.5cqw;
+  height: 14.5cqw;
+}
+.contact .qrBox[hidden] { display: none; }
+.contact .qrBox img {
   width: 100%;
   height: 100%;
   object-fit: contain;

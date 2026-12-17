@@ -68,3 +68,57 @@
 }
 .optOut span { white-space: nowrap; }
 .foot { flex-shrink: 0; }
+
+/* QR Code upload control & compact square slot beside phone in contact row */
+.qrField { margin-top: 13px; }
+.qrControls { display: flex; align-items: center; gap: 12px; }
+.qrThumb {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border: 1px dashed #aaa;
+  border-radius: 4px;
+  background: #fafafa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 11px;
+  color: #777;
+}
+.qrThumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.qrThumb img[hidden], .qrThumb span[hidden] { display: none; }
+.qrActions { display: flex; flex-wrap: wrap; gap: 8px; }
+.qrActions button {
+  background: white;
+  border: 1px solid #888;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.qrActions button:hover { background: #eee; }
+.qrActions button[hidden] { display: none; }
+.qrStatus { margin: 6px 0 0; font-size: 13px; color: #555; }
+.qrStatus:empty { display: none; }
+.qrStatus.error { color: #b00020; font-weight: 700; }
+
+.personLine .qrBox {
+  width: 9cqw;
+  height: 9cqw;
+  aspect-ratio: 1 / 1;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  overflow: hidden;
+}
+.personLine .qrBox[hidden] { display: none; }
+.personLine .qrBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  image-rendering: crisp-edges;
+}

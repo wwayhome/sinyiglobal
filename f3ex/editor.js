@@ -1,4 +1,26 @@
 const $=id=>document.getElementById(id), ed=$('editor'), copy=$('copy'), details=document.querySelector('.details');
+let qrDataUrl='';
+function getQrImage(){return qrDataUrl}
+function setQrImage(dataUrl,message='',isError=false){
+  qrDataUrl=dataUrl||'';
+  const box=$('qrBox'), out=$('qrOut'), preview=$('qrPreview'), thumbText=$('qrThumb').querySelector('span');
+  const uploadBtn=$('qrUploadBtn'), removeBtn=$('qrRemoveBtn'), status=$('qrStatus');
+  if(qrDataUrl){
+    out.src=qrDataUrl;
+    preview.src=qrDataUrl;
+  }else{
+    out.removeAttribute('src');
+    preview.removeAttribute('src');
+  }
+  box.hidden=!qrDataUrl;
+  preview.hidden=!qrDataUrl;
+  thumbText.hidden=Boolean(qrDataUrl);
+  uploadBtn.textContent=qrDataUrl?'更換圖片':'上傳 QR Code';
+  removeBtn.hidden=!qrDataUrl;
+  status.textContent=message;
+  status.classList.toggle('error',Boolean(isError));
+  fit();
+}
 function stamp(){const parts=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());$('date').textContent='製作日期：'+parts.replaceAll('-','/')}
 function fitLine(node,max,width){
   let size=max;
@@ -116,6 +138,49 @@ for(const [source,target] of [[ed,copy],[$('features'),$('featureCopy')]]){
   }
 }
 stamp();fit()}
+$('qrUploadBtn').onclick=()=>$('qrFile').click();
+$('qrRemoveBtn').onclick=()=>setQrImage('');
+$('qrOut').addEventListener('load',fit);
+$('qrFile').onchange=()=>{
+  const input=$('qrFile'), file=input.files[0];
+  if(!file)return;
+  const isAllowedType=['image/png','image/jpeg'].includes(file.type)||/\.(png|jpe?g)$/i.test(file.name);
+  if(!isAllowedType){
+    setQrImage(qrDataUrl,'僅支援 PNG 或 JPG 格式圖片。',true);
+    input.value='';
+    return;
+  }
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const dataUrl=String(reader.result||'');
+    const img=new Image();
+    img.onload=()=>{
+      if(img.naturalWidth!==img.naturalHeight){
+        setQrImage(qrDataUrl,'請上傳 1:1 正方形圖片（建議 512×512）。',true);
+        return;
+      }
+      if(img.naturalWidth===512 && img.naturalHeight===512){
+        setQrImage(dataUrl,'已載入 QR Code（512×512）。');
+        return;
+      }
+      const canvas=document.createElement('canvas');
+      canvas.width=512;
+      canvas.height=512;
+      const ctx=canvas.getContext('2d');
+      ctx.fillStyle='#ffffff';
+      ctx.fillRect(0,0,512,512);
+      ctx.imageSmoothingEnabled=img.naturalWidth>512;
+      ctx.imageSmoothingQuality='high';
+      ctx.drawImage(img,0,0,512,512);
+      setQrImage(canvas.toDataURL('image/png'),'已載入 QR Code（原 '+img.naturalWidth+'×'+img.naturalHeight+'，已調整為 512×512）。');
+    };
+    img.onerror=()=>setQrImage(qrDataUrl,'圖片無法讀取，請確認檔案是否損毀。',true);
+    img.src=dataUrl;
+  };
+  reader.onerror=()=>setQrImage(qrDataUrl,'讀取檔案失敗，請再試一次。',true);
+  reader.readAsDataURL(file);
+  input.value='';
+};
 document.addEventListener('input',event=>{if(!event.isComposing)render()});
 document.addEventListener('compositionend',render);
 for(const block of document.querySelectorAll('.editing')){

@@ -5,6 +5,118 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>2026回顧與2027展望 - 雙層拉霸機抽籤器</title>
 <style>
+  /* Noto Sans CJK TC (subset)
+© 2014-2021 Adobe (http://www.adobe.com/).
+
+ -----------------------------------------------------------
+ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+ -----------------------------------------------------------
+
+ PREAMBLE
+
+ The goals of the Open Font License (OFL) are to stimulate worldwide
+ development of collaborative font projects, to support the font
+ creation efforts of academic and linguistic communities, and to provide
+ a free and open framework in which fonts may be shared and improved in
+ partnership with others.
+
+ The OFL allows the licensed fonts to be used, studied, modified and
+ redistributed freely as long as they are not sold by themselves. The
+ fonts, including any derivative works, can be bundled, embedded,
+ redistributed and/or sold with any software provided that any reserved
+ names are not used by derivative works. The fonts and derivatives,
+ however, cannot be released under any other type of license. The
+ requirement for fonts to remain under this license does not apply to
+ any document created using the fonts or their derivatives.
+
+ DEFINITIONS
+
+ "Font Software" refers to the set of files released by the Copyright
+ Holder(s) under this license and clearly marked as such. This may
+ include source files, build scripts and documentation.
+
+ "Reserved Font Name" refers to any names specified as such after the
+ copyright statement(s).
+
+ "Original Version" refers to the collection of Font Software components
+ as distributed by the Copyright Holder(s).
+
+ "Modified Version" refers to any derivative made by adding to,
+ deleting, or substituting -- in part or in whole -- any of the
+ components of the Original Version, by changing formats or by porting
+ the Font Software to a new environment.
+
+ "Author" refers to any designer, engineer, programmer, technical writer
+ or other person who contributed to the Font Software.
+
+ PERMISSION & CONDITIONS
+
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of the Font Software, to use, study, copy, merge, embed, modify,
+ redistribute, and sell modified and unmodified copies of the Font
+ Software, subject to the following conditions:
+
+ 1) Neither the Font Software nor any of its individual components, in
+ Original or Modified Versions, may be sold by itself.
+
+ 2) Original or Modified Versions of the Font Software may be bundled,
+ redistributed and/or sold with any software, provided that each copy
+ contains the above copyright notice and this license. These can be
+ included either as stand-alone text files, human-readable headers or
+ in the appropriate machine-readable metadata fields within text or
+ binary files as long as those fields can be easily viewed by the user.
+
+ 3) No Modified Version of the Font Software may use the Reserved Font
+ Name(s) unless explicit written permission is granted by the
+ corresponding Copyright Holder. This restriction only applies to the
+ primary font name as presented to the users.
+
+ 4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+ Software shall not be used to promote, endorse or advertise any
+ Modified Version, except to acknowledge the contribution(s) of the
+ Copyright Holder(s) and the Author(s) or with their explicit written
+ permission.
+
+ 5) The Font Software, modified or unmodified, in part or in whole, must
+ be distributed entirely under this license, and must not be distributed
+ under any other license. The requirement for fonts to remain under this
+ license does not apply to any document created using the Font Software.
+
+ TERMINATION
+
+ This license becomes null and void if any of the above conditions are
+ not met.
+
+ DISCLAIMER
+
+ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+ OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+ COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+ OTHER DEALINGS IN THE FONT SOFTWARE.
+
+  */
+
+  @font-face {
+    font-family: 'Roster TC';
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+8B0B, U+7FAD;
+    src: url(data:font/woff;base64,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) format('woff');
+  }
+
+  @font-face {
+    font-family: 'Roster TC';
+    font-weight: 700;
+    font-display: swap;
+    unicode-range: U+8B0B, U+7FAD;
+    src: url(data:font/woff;base64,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) format('woff');
+  }
+
   :root {
     --bg-dark: #1d0407;
     --crimson-deep: #5c0a12;
@@ -32,7 +144,7 @@
     overflow: hidden;
     background:
       radial-gradient(circle at 50% 42%, #4a0b12 0%, #240508 62%, #120204 100%);
-    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+    font-family: 'Roster TC', "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -958,7 +1070,7 @@
     background: #140204;
     color: #fff6de;
     padding: 12px 14px;
-    font-family: "Consolas", "Monaco", "Microsoft JhengHei", monospace;
+    font-family: 'Roster TC', "Consolas", "Monaco", "Microsoft JhengHei", monospace;
     font-size: 14px;
     line-height: 1.6;
     resize: none;
@@ -1374,6 +1486,14 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
       const parsed = JSON.parse(raw);
+      // 只修正舊版中部門與姓名都符合的兩筆，保留其他名單、輪次與時間。
+      for (const list of [parsed.roster, parsed.history]) {
+        if (!Array.isArray(list)) continue;
+        for (const row of list) {
+          if (row && row.dept === '桃園商業仲介部' && row.name === '沈武諜') row.name = '沈武謋';
+          if (row && row.dept === '商仲一部' && row.name === '黃仍瀚') row.name = '黃仍羭';
+        }
+      }
       if (Array.isArray(parsed.roster) && parsed.roster.length > 0) {
         state.roster = parsed.roster;
       }
